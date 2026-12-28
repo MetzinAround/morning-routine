@@ -25,12 +25,20 @@ export const routine = [
     message: "Lift one knee at a time and tap your thigh.",
   },
   {
-    name: "Deep breathing", seconds: 60, animation: "breathe",
-    message: "Breathe in as the circle grows. Breathe out as it shrinks.",
+    name: "Arm circles forward", seconds: 60, animation: "circlesForward",
+    message: "Hold your arms out and circle forward.",
+    halfway: {
+      name: "Arm circles backward", animation: "circlesBackward",
+      message: "Switch direction. Circle backward.",
+    },
   },
   {
-    name: "Tapping lymph nodes", seconds: 45, animation: "taps",
-    message: "Tap lightly at your neck, collarbone and armpit.",
+    name: "Bird dogs", seconds: 45, animation: "birdDogs",
+    message: "Reach out with one arm and the opposite leg. Switch sides.",
+  },
+  {
+    name: "Cat-cow", seconds: 45, animation: "catCow",
+    message: "Round your back, then gently arch it.",
   },
   {
     name: "Sitting in seiza", seconds: 60, animation: "seiza",

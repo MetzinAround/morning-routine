@@ -1,4 +1,4 @@
-const cacheName = "morning-routine-v1";
+const cacheName = "morning-routine-v2";
 const files = [
   "./", "./index.html", "./style.css", "./sunrise.svg", "./app.js", "./moves.js",
   "./routine.js", "./manifest.webmanifest", "./icons/apple-touch-icon.png",
@@ -7,11 +7,15 @@ const files = [
 const shell = new Set(files.map(file => new URL(file, self.registration.scope).href));
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(files.map(file => new Request(file, { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(Promise.all([self.clients.claim(), caches.delete("morning-routine-v1")]));
 });
 
 self.addEventListener("fetch", event => {
