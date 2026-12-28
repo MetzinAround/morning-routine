@@ -1,0 +1,15 @@
+{
+  "name": "Morning Routine",
+  "short_name": "Morning Routine",
+  "description": "Start the day with guided movement, a stretch and a journal reminder.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#151427",
+  "theme_color": "#151427",
+  "icons": [
+    { "src": "./icons/sun-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/sun-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
