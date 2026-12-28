@@ -1,4 +1,5 @@
 // A pose gives the head, shoulders and hips, then each elbow/hand and knee/foot.
+// Cat-cow adds a curve control point after the hips for the bend in the spine.
 // All points are (x, y) pairs in the 320 x 260 illustration.
 const upright = [160, 55, 160, 85, 160, 134];
 const feet = [[141, 169, 136, 207], [179, 169, 184, 207]];
@@ -19,7 +20,23 @@ const sit = [
   [150, 167, 171, 183], [159, 168, 187, 187],
   [181, 197, 111, 198], [195, 205, 121, 207],
 ];
-const tap = (x, y) => [upright, [121, 82, 96, 62], [196, 114, x, y], ...feet];
+const circles = Array.from({ length: 24 }, (_, i) => {
+  const angle = i * Math.PI / 12;
+  const reach = 76 + 15 * Math.cos(angle);
+  const lift = 19 * Math.sin(angle);
+  return [
+    upright,
+    [160 - reach / 2, 85 + lift / 2, 160 - reach, 85 + lift],
+    [160 + reach / 2, 85 + lift / 2, 160 + reach, 85 + lift],
+    ...feet,
+  ];
+});
+const floorArms = [[199, 168, 206, 198], [189, 173, 185, 207]];
+const floorLegs = [[144, 198, 92, 198], [131, 207, 79, 207]];
+const level = [221, 122, 193, 140, 134, 140];
+const table = [level, ...floorArms, ...floorLegs];
+const reachLeft = [level, [227, 141, 261, 139], floorArms[1], floorLegs[0], [86, 143, 39, 141]];
+const reachRight = [level, floorArms[0], [225, 147, 258, 144], [85, 136, 36, 134], floorLegs[1]];
 const swingCenter = [upright, [147, 116, 157, 148], [173, 116, 163, 148], ...feet];
 const stretchRight = [
   upright, [126, 94, 94, 80], [179, 116, 206, 140],
@@ -60,14 +77,12 @@ const moves = {
     upright, [126, 104, 107, 82], [195, 99, 204, 126],
     feet[0], [204, 134, 211, 173],
   ]],
-  breathe: [8, stand, [
-    [160, 50, 160, 80, 160, 134],
-    [123, 87, 93, 70], [197, 87, 227, 70], ...feet,
-  ]],
-  taps: [4.8,
-    tap(193, 65), tap(169, 75), tap(193, 65), tap(169, 75),
-    tap(182, 68), tap(154, 86), tap(182, 68), tap(154, 86),
-    tap(169, 77), tap(140, 93), tap(169, 77), tap(140, 93),
+  circlesForward: [2, ...circles],
+  circlesBackward: [2, circles[0], ...circles.slice(1).reverse()],
+  birdDogs: [7.2, table, reachLeft, reachLeft, table, reachRight, reachRight],
+  catCow: [6,
+    [[218, 153, 193, 136, 134, 136, 163, 88], ...floorArms, ...floorLegs],
+    [[213, 111, 193, 136, 134, 136, 163, 165], ...floorArms, ...floorLegs],
   ],
   seiza: [9, kneel, sit, sit, sit, sit, sit],
   pushups: [2.4, [
@@ -100,26 +115,32 @@ const journal = `
 function person(id) {
   const [duration, ...frames] = moves[id];
   frames.push(frames[0]);
+  const circling = id.startsWith("circles");
+  const easing = circling ? "" :
+    `calcMode="spline" keySplines="${frames.slice(1).map(() => ".42 0 .58 1").join(";")}"`;
   const animate = (attribute, value) => {
     const values = frames.map(value).join(";");
-    const easing = frames.slice(1).map(() => ".42 0 .58 1").join(";");
     return `<animate attributeName="${attribute}" values="${values}" dur="${duration}s"
-      calcMode="spline" keySplines="${easing}" repeatCount="indefinite"/>`;
+      ${easing} repeatCount="indefinite"/>`;
   };
   const limb = (index, color) => {
     const start = index < 3 ? 2 : 4;
     const path = animate("d", pose => `M${pose[0].slice(start, start + 2)} L${pose[index]}`);
     return `<path stroke="${color}">${path}</path>`;
   };
-  const breath = id === "breathe" ? `
-    <circle cx="160" cy="130" r="60" fill="#ffedba44" stroke="#ffdda5" stroke-width="3">
-      <animate attributeName="r" values="50;110;50" dur="8s" repeatCount="indefinite"/>
-    </circle>` : "";
-  return `${breath}
+  const body = animate("d", ([pose]) => {
+    const back = pose.length === 8 ? `Q${pose.slice(6)}` : "L";
+    return `M${pose.slice(0, 2)} L${pose.slice(2, 4)} ${back} ${pose.slice(4, 6)}`;
+  });
+  const arrows = circling ? [-1, 1].map(side => `
+    <path transform="translate(${160 + 76 * side} 85) scale(${side} ${id === "circlesForward" ? 1 : -1})"
+      stroke="#ffdaaa" stroke-width="3" d="M-20 -20 A28 28 0 1 1 -10 26 l7 8 M-10 26 l10 -2"/>`).join("") : "";
+  return `
     <g fill="none" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+      ${arrows}
       ${limb(3, "#ffb785")}${limb(1, "#ffb785")}
       ${limb(4, "#fff4dd")}
-      <path stroke="#fff4dd">${animate("d", ([body]) => `M${body.slice(0, 2)} L${body.slice(2)}`)}</path>
+      <path stroke="#fff4dd">${body}</path>
       ${limb(2, "#fff4dd")}
     </g>
     <circle r="17" fill="#fff4dd" stroke="#fff4dd" stroke-width="2">
