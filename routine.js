@@ -9,7 +9,7 @@ export const routine = [
     message: "Hop gently and land softly.",
   },
   {
-    name: "Deep squat", seconds: 45, animation: "squat",
+    name: "Deep squat hold", seconds: 45, animation: "squat",
     message: "Sink slowly. Hold where it feels comfortable.",
   },
   {
@@ -25,12 +25,12 @@ export const routine = [
     message: "Lift one knee at a time and tap your thigh.",
   },
   {
-    name: "Arm circles forward", seconds: 60, animation: "circlesForward",
+    name: "Arm circles forward", seconds: 30, animation: "circlesForward",
     message: "Hold your arms out and circle forward.",
-    halfway: {
-      name: "Arm circles backward", animation: "circlesBackward",
-      message: "Switch direction. Circle backward.",
-    },
+  },
+  {
+    name: "Arm circles backward", seconds: 30, animation: "circlesBackward",
+    message: "Switch direction. Circle backward.",
   },
   {
     name: "Bird dogs", seconds: 45, animation: "birdDogs",
@@ -41,16 +41,22 @@ export const routine = [
     message: "Round your back, then gently arch it.",
   },
   {
-    name: "Sitting in seiza", seconds: 60, animation: "seiza",
-    message: "Kneel and sit back gently on your heels.",
+    name: "Kneeling rises", seconds: 60, animation: "kneelingRises",
+    message: "From your heels, rise to tall kneeling. Squeeze, then sit back slowly.",
   },
   {
     name: "20 pushups", seconds: null, animation: "pushups",
     message: "You did the hard part. Now 20 pushups.",
   },
   {
-    name: "Leg stretch", seconds: 60, animation: "stretch",
-    message: "Strong! Now stretch your legs.",
+    name: "Leg stretch", seconds: 120, animation: "stretch",
+    message: "Pick any stretch. Aim for 30 seconds each.",
+    options: [
+      { name: "Hamstring stretch", animation: "stretch" },
+      { name: "Sitting runner stretch", animation: "runner" },
+      { name: "Butterfly", animation: "butterfly" },
+      { name: "Figure four", animation: "figureFour" },
+    ],
   },
   {
     name: "Journal reminder", seconds: null, animation: "journal",

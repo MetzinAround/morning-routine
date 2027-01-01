@@ -73,6 +73,15 @@
           <span id="duration"></span>
         </span>
       </div>
+      <fieldset id="theme-picker">
+        <legend>Visual style</legend>
+        <div class="theme-options">
+          <label><input type="radio" name="theme" value="nature" checked>Original nature</label>
+          <label><input type="radio" name="theme" value="mallsoft">Mallsoft abandoned mall</label>
+          <label><input type="radio" name="theme" value="synthwave">Synthwave future</label>
+          <label><input type="radio" name="theme" value="gators">Florida Gators</label>
+        </div>
+      </fieldset>
       <button class="primary" id="start">
         <svg aria-hidden="true"><use href="#play"/></svg><span>Start</span>
       </button>
@@ -85,24 +94,40 @@
         <svg id="figure" viewBox="0 0 320 260" aria-hidden="true">
           <defs>
             <linearGradient id="dawn" x2="0" y2="1">
-              <stop stop-color="#575080"/>
-              <stop offset="1" stop-color="#ba7178"/>
+              <stop style="stop-color: var(--stage-top, #575080)"/>
+              <stop offset="1" style="stop-color: var(--stage-bottom, #ba7178)"/>
             </linearGradient>
             <clipPath id="disc"><circle cx="160" cy="130" r="113"/></clipPath>
-            <path id="spark" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#ffdaaa"/>
+            <path id="spark" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" style="fill: var(--clock-color, #ffdaaa)"/>
           </defs>
           <g clip-path="url(#disc)">
             <circle cx="160" cy="130" r="113" fill="url(#dawn)"/>
             <path fill="#77577a" d="M40 190Q100 129 155 166T282 137V250H40"/>
             <path fill="#55466d" d="M40 177Q121 212 202 176T286 182V250H40"/>
             <path fill="#3b3455" d="M40 187Q88 205 153 197T284 191V250H40"/>
+            <path class="stage-mall" fill="none" stroke="#efbcec" opacity=".33"
+              d="M70 172v-60a90 90 0 0 1 180 0v60M84 172v-59a76 76 0 0 1 152 0v59"/>
+            <g class="stage-retro">
+              <path style="fill: var(--accent)" opacity=".34"
+                d="M110 92a50 50 0 0 1 100 0zM111 99h98l-2 8h-94zM116 114h88l-5 8h-78zM127 129h66l-11 7h-44z"/>
+              <path style="fill: var(--stage-floor)" d="M40 171h240v80H40z"/>
+              <path fill="none" style="stroke: var(--highlight)" opacity=".32"
+                d="M36 171h248M36 181h248M36 195h248M36 221h248M160 171v80M132 171l-81 80m137-80 81 80M103 171L-60 251M217 171l163 80"/>
+            </g>
+            <g class="stage-field">
+              <path fill="#264884" d="M38 150h244v32H38z"/>
+              <path stroke="#ffab75" stroke-width="3" d="M38 156h244"/>
+              <path style="fill: var(--stage-floor)" d="M38 177h244v76H38z"/>
+              <path fill="none" stroke="#e7eee1" opacity=".44"
+                d="M38 185h244M38 198h244M38 220h244M115 177l-22 76M205 177l22 76"/>
+            </g>
           </g>
-          <circle cx="160" cy="130" r="123" fill="none" stroke="#ffffff24"/>
+          <circle cx="160" cy="130" r="123" fill="none" stroke="#ffffff32"/>
           <use href="#spark" x="56" y="56"/>
           <use href="#spark" x="265" y="192"/>
           <use href="#spark" transform="translate(283 181) scale(.55)"/>
-          <circle cx="36" cy="82" r="2" fill="#ffbc94"/>
-          <circle cx="271" cy="82" r="2.5" fill="#ffbc94"/>
+          <circle cx="36" cy="82" r="2" style="fill: var(--accent)"/>
+          <circle cx="271" cy="82" r="2.5" style="fill: var(--accent)"/>
           <ellipse cx="160" cy="209" rx="66" ry="7" fill="#241f3d"/>
           <g id="pose"></g>
         </svg>
@@ -115,6 +140,7 @@
       </div>
       <div class="coach">
         <p id="message"></p>
+        <ul id="options" aria-label="Stretch options" hidden></ul>
         <p id="upcoming"></p>
       </div>
       <div class="controls">

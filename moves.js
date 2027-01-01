@@ -46,6 +46,40 @@ const stretchLeft = [
   upright, [141, 116, 114, 140], [194, 94, 226, 80],
   [142, 174, 114, 140], [169, 170, 169, 207],
 ];
+const mirror = pose => pose.map(part => part.map((value, i) => i % 2 ? value : 320 - value));
+// Seated runner stretch, seen from the side: one leg long, the other bent, reaching for the toes.
+const runnerTall = [
+  [138, 116, 138, 146, 138, 198],
+  [152, 166, 150, 190], [156, 168, 158, 192],
+  [170, 201, 216, 201], [170, 172, 156, 203],
+];
+const runnerReach = [
+  [176, 140, 162, 160, 138, 198],
+  [186, 176, 210, 194], [190, 174, 214, 192],
+  [170, 201, 216, 201], [170, 172, 156, 203],
+];
+// Butterfly, seen from the front: soles together, knees open, hands on the feet.
+const butterflyUp = [
+  [160, 114, 160, 144, 160, 194],
+  [140, 172, 154, 196], [180, 172, 166, 196],
+  [116, 184, 154, 203], [204, 184, 166, 203],
+];
+const butterflyDown = [
+  [160, 114, 160, 144, 160, 194],
+  [138, 174, 154, 198], [182, 174, 166, 198],
+  [110, 196, 154, 203], [210, 196, 166, 203],
+];
+// Figure four on the back, seen from the side: one ankle on the other knee, then a gentle pull.
+const fourRest = [
+  [101, 190, 131, 198, 180, 200],
+  [155, 182, 183, 162], [155, 178, 183, 158],
+  [187, 163, 225, 163], [215, 186, 179, 170],
+];
+const fourPull = [
+  [101, 190, 131, 198, 180, 200],
+  [149, 180, 171, 164], [149, 176, 171, 160],
+  [173, 165, 209, 158], [211, 184, 173, 174],
+];
 
 // Repeated poses hold a position for part of the loop.
 const moves = {
@@ -84,7 +118,7 @@ const moves = {
     [[218, 153, 193, 136, 134, 136, 163, 88], ...floorArms, ...floorLegs],
     [[213, 111, 193, 136, 134, 136, 163, 165], ...floorArms, ...floorLegs],
   ],
-  seiza: [9, kneel, sit, sit, sit, sit, sit],
+  kneelingRises: [3.2, sit, kneel, kneel],
   pushups: [2.4, [
     [239, 124, 210, 135, 161, 156],
     [199, 166, 205, 198], [209, 171, 218, 207],
@@ -95,6 +129,11 @@ const moves = {
     [121, 189, 81, 198], [124, 196, 91, 207],
   ]],
   stretch: [10, stand, stretchRight, stretchRight, stand, stretchLeft, stretchLeft],
+  runner: [12, runnerTall, runnerReach, runnerReach, runnerTall,
+    mirror(runnerTall), mirror(runnerReach), mirror(runnerReach), mirror(runnerTall)],
+  butterfly: [2.6, butterflyUp, butterflyDown],
+  figureFour: [12, fourRest, fourPull, fourPull, fourRest,
+    mirror(fourRest), mirror(fourPull), mirror(fourPull), mirror(fourRest)],
 };
 
 const journal = `

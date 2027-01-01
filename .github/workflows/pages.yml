@@ -26,7 +26,7 @@ jobs:
       - name: Collect the static site
         run: |
           mkdir site
-          cp -R index.html style.css sunrise.svg app.js moves.js routine.js sw.js manifest.webmanifest icons site/
+          cp -R index.html style.css sunrise.svg app.js moves.js routine.js sw.js manifest.webmanifest icons themes site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

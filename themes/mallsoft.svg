@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+  <defs>
+    <linearGradient id="walls" x2="0" y2="1">
+      <stop stop-color="#2b2040"/>
+      <stop offset="1" stop-color="#8c5e83"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#6a548a"/>
+      <stop offset="1" stop-color="#eab2c9"/>
+    </linearGradient>
+    <linearGradient id="tiles" x2="0" y2="1">
+      <stop stop-color="#966b8e"/>
+      <stop offset="1" stop-color="#29233d"/>
+    </linearGradient>
+    <linearGradient id="fountain" x2="0" y2="1">
+      <stop stop-color="#bbabba"/>
+      <stop offset="1" stop-color="#575474"/>
+    </linearGradient>
+    <pattern id="shutter" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#322843" d="M0 0h4v6H0z"/>
+      <path stroke="#53415d" d="M0 1h4"/>
+    </pattern>
+    <g id="shops">
+      <path fill="#52415f" d="M0 172l260 51v89L0 359z"/>
+      <path fill="#30283e" d="M0 204l260 38v70L0 359z"/>
+      <path fill="url(#shutter)" stroke="#79637e" stroke-width="2"
+        d="M33 226l116 12v95L33 352zM165 240l76 8v66l-76 13z"/>
+      <path fill="#503854" stroke="#b185a2" d="M39 183l104 20v22L39 210z"/>
+      <path fill="none" stroke="#bea5bb" opacity=".55" d="M0 220l260 30M151 215v115"/>
+      <path fill="#d995b4" d="M0 171l260 52v4L0 177z"/>
+    </g>
+    <g id="column">
+      <path fill="#5e4a6d" d="M112 114h27v230h-27z"/>
+      <path fill="#c99fb9" d="M112 114h12v230h-12z"/>
+      <path fill="#8b7291" d="M108 114h36v8h-36zM105 339h42v9h-42z"/>
+    </g>
+  </defs>
+
+  <path fill="url(#walls)" d="M0 0h720v352H0z"/>
+  <path fill="url(#glass)" d="M88 180V125C88 44 218 17 360 17s272 27 272 108v55L360 225z"/>
+  <path fill="none" stroke="#463455" stroke-width="6"
+    d="M88 180v-55C88 44 218 17 360 17s272 27 272 108v55M151 179v-45c0-52 94-81 209-81s209 29 209 81v45M218 180v-32c0-36 64-54 142-54s142 18 142 54v32"/>
+  <path fill="none" stroke="#694d72" stroke-width="3"
+    d="M360 17v180M246 25l57 165M474 25l-57 165M145 59l103 128M575 59L472 187"/>
+  <path fill="#735577" d="M260 213h200v85H260z"/>
+  <path fill="#49384f" d="M292 230h136v71H292z"/>
+  <path fill="url(#shutter)" d="M301 239h118v62H301z"/>
+  <path fill="#352941" stroke="#a77d9d" d="M288 197h144v30H288z"/>
+  <text x="360" y="217" text-anchor="middle" fill="#e2bfd5" font-family="sans-serif"
+    font-size="11" letter-spacing="3">FOOD COURT</text>
+  <path fill="#a6819f" d="M0 157l360 26 360-26v23l-360 14L0 180z"/>
+  <path fill="none" stroke="#dcb4c9" stroke-width="2" d="M0 158l360 25 360-25"/>
+  <path fill="url(#tiles)" d="M360 284l360 61v135H0V345z"/>
+  <use href="#shops"/>
+  <use href="#shops" transform="translate(720) scale(-1 1)"/>
+  <use href="#column"/>
+  <use href="#column" transform="translate(720) scale(-1 1)"/>
+
+  <g fill="none" stroke="#c8acc5" opacity=".44">
+    <path d="M258 310h204M185 331h350M65 360h590M0 401h720M0 454h720"/>
+    <path d="M312 297L6 480M328 294L124 480M344 291L242 480M360 286v194M376 291l102 189M392 294l204 186M408 297l306 183"/>
+  </g>
+  <path fill="#a5c7c6" opacity=".22"
+    d="M290 331h34l-16 29h-48zM396 331h34l30 29h-48zM266 401h47l-17 53h-62zM407 401h47l32 53h-62z"/>
+  <ellipse cx="360" cy="361" rx="92" ry="26" fill="#382f49" opacity=".7"/>
+  <path fill="url(#fountain)" d="M278 329h164v23c0 13-37 23-82 23s-82-10-82-23z"/>
+  <ellipse cx="360" cy="329" rx="82" ry="21" fill="#ba9cac"/>
+  <ellipse cx="360" cy="330" rx="70" ry="14" fill="#51475e"/>
+  <path fill="none" stroke="#a2b7bd" opacity=".65" d="M293 332q68 24 134 0"/>
+  <path fill="#727286" d="M348 299h24l6 28h-36z"/>
+  <ellipse cx="360" cy="300" rx="19" ry="5" fill="#b5a5b7"/>
+  <path fill="none" stroke="#b1b6be" stroke-width="2" opacity=".45" d="M174 128l40 19-8 19 33 18M384 67l-19 15 3 12"/>
+</svg>
