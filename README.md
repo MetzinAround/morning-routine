@@ -7,3 +7,7 @@ You can bookmark the website, and it works on any browser or size screen. Pick a
 ## Contributing
 
 I am not accepting contributions to this repo, but you are free to fork it and make it your own. 
+
+## License
+
+[MIT](./LICENSE)
