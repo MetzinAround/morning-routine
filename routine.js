@@ -25,12 +25,12 @@ export const routine = [
     message: "Lift one knee at a time and tap your thigh.",
   },
   {
-    name: "Arm circles forward", seconds: 60, animation: "circlesForward",
+    name: "Arm circles forward", seconds: 30, animation: "circlesForward",
     message: "Hold your arms out and circle forward.",
-    halfway: {
-      name: "Arm circles backward", animation: "circlesBackward",
-      message: "Switch direction. Circle backward.",
-    },
+  },
+  {
+    name: "Arm circles backward", seconds: 30, animation: "circlesBackward",
+    message: "Switch direction. Circle backward.",
   },
   {
     name: "Bird dogs", seconds: 45, animation: "birdDogs",

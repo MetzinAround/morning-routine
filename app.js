@@ -43,7 +43,6 @@ themePicker.addEventListener("change", () => {
 });
 
 let index = -1;
-let currentGuide;
 let deadline;
 let timer;
 let paused = false;
@@ -149,13 +148,12 @@ function renderControls() {
   label(manual ? motion : action, paused ? "play" : "pause", paused ? "Resume" : "Pause");
 }
 
-function showGuide(guide) {
-  currentGuide = guide;
-  const next = guide.halfway ?? routine[index + 1];
-  byId("move").textContent = guide.name;
-  byId("message").textContent = guide.message;
+function showGuide(move) {
+  const next = routine[index + 1];
+  byId("move").textContent = move.name;
+  byId("message").textContent = move.message;
   byId("upcoming").textContent = next ? `Next up: ${next.name}.` : "Next up: All done!";
-  showMove(guide.animation);
+  showMove(move.animation);
 }
 
 function tick() {
@@ -164,29 +162,18 @@ function tick() {
     goTo(index + 1, deadline);
     return;
   }
-  const move = routine[index];
-  const midpoint = move.seconds * second / 2;
-  const guide = move.halfway && left <= midpoint ? move.halfway : move;
-  if (guide !== currentGuide) {
-    // On a late tick we may enter the second half directly, with the step cue already played.
-    if (currentGuide === move) cue();
-    showGuide(guide);
-  }
   const seconds = Math.ceil(left / second);
   const pad = n => String(n).padStart(2, "0");
   clock.textContent = index === 0 ? seconds : `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
   if (index > 0 && seconds <= 5 && routine[index + 1]?.seconds !== null) {
     byId("message").textContent = "Nice work.";
   }
-  const nextTick = (seconds - 1) * second;
-  const nextChange = guide.halfway ? Math.max(nextTick, midpoint) : nextTick;
-  timer = setTimeout(tick, left - nextChange);
+  timer = setTimeout(tick, left - (seconds - 1) * second);
 }
 
 function goTo(target, startedAt = Date.now()) {
   clearTimeout(timer);
   paused = false;
-  currentGuide = null;
   index = target;
   // Keep the original timeline after a delayed callback. Never skip a manual step.
   while (routine[index] && routine[index].seconds !== null) {
@@ -207,8 +194,8 @@ function goTo(target, startedAt = Date.now()) {
   step.textContent = `Step ${index + 1} of ${routine.length}`;
   segments.forEach((segment, i) => segment.classList.toggle("filled", i <= index));
   renderControls();
-  if (move.seconds === null) showGuide(move);
-  else tick();
+  showGuide(move);
+  if (move.seconds !== null) tick();
 }
 
 function togglePause() {
