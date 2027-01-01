@@ -69,16 +69,16 @@ const butterflyDown = [
   [138, 174, 154, 198], [182, 174, 166, 198],
   [110, 196, 154, 203], [210, 196, 166, 203],
 ];
-// Seated figure four, seen from the side: one ankle on the other knee, then a lean forward.
-const fourTall = [
-  [128, 118, 130, 148, 132, 198],
-  [120, 174, 108, 200], [118, 172, 104, 198],
-  [176, 162, 194, 203], [160, 184, 180, 156],
+// Figure four on the back, seen from the side: one ankle on the other knee, then a gentle pull.
+const fourRest = [
+  [82, 190, 112, 198, 166, 200],
+  [146, 168, 186, 150], [144, 164, 184, 146],
+  [194, 134, 232, 146], [222, 186, 196, 132],
 ];
-const fourLean = [
-  [158, 126, 150, 154, 132, 198],
-  [162, 176, 178, 170], [158, 180, 174, 178],
-  [176, 162, 194, 203], [160, 184, 180, 156],
+const fourPull = [
+  [82, 190, 112, 198, 166, 200],
+  [140, 164, 176, 144], [138, 160, 174, 140],
+  [182, 126, 218, 132], [214, 178, 184, 124],
 ];
 
 // Repeated poses hold a position for part of the loop.
@@ -132,8 +132,8 @@ const moves = {
   runner: [12, runnerTall, runnerReach, runnerReach, runnerTall,
     mirror(runnerTall), mirror(runnerReach), mirror(runnerReach), mirror(runnerTall)],
   butterfly: [2.6, butterflyUp, butterflyDown],
-  figureFour: [12, fourTall, fourLean, fourLean, fourTall,
-    mirror(fourTall), mirror(fourLean), mirror(fourLean), mirror(fourTall)],
+  figureFour: [12, fourRest, fourPull, fourPull, fourRest,
+    mirror(fourRest), mirror(fourPull), mirror(fourPull), mirror(fourRest)],
 };
 
 const journal = `
