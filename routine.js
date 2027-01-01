@@ -41,8 +41,8 @@ export const routine = [
     message: "Round your back, then gently arch it.",
   },
   {
-    name: "Sitting in seiza", seconds: 60, animation: "seiza",
-    message: "Kneel and sit back gently on your heels.",
+    name: "Kneeling rises", seconds: 60, animation: "kneelingRises",
+    message: "From your heels, rise to tall kneeling. Squeeze, then sit back slowly.",
   },
   {
     name: "20 pushups", seconds: null, animation: "pushups",

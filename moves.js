@@ -84,7 +84,7 @@ const moves = {
     [[218, 153, 193, 136, 134, 136, 163, 88], ...floorArms, ...floorLegs],
     [[213, 111, 193, 136, 134, 136, 163, 165], ...floorArms, ...floorLegs],
   ],
-  seiza: [9, kneel, sit, sit, sit, sit, sit],
+  kneelingRises: [3.2, sit, kneel, kneel],
   pushups: [2.4, [
     [239, 124, 210, 135, 161, 156],
     [199, 166, 205, 198], [209, 171, 218, 207],

@@ -8,7 +8,8 @@ tell you when to switch. Pause, go back, or skip any move that hurts.
 
 For **Deep squat hold**, stay at a comfortable depth for 45 seconds.
 Do **Arm circles forward** for 30 seconds, then **Arm circles backward**
-for 30 seconds. Next, do bird dogs and cat-cow for 45 seconds each, then sit in seiza.
+for 30 seconds. Next, do bird dogs and cat-cow for 45 seconds each, then kneeling
+rises for 60 seconds. Use a cushion under your knees if you need one.
 
 Take as long as you need for the 20 pushups. Tap **Done** to start the leg stretch.
 The last step reminds you to write in your own journal. The app does not save entries.
