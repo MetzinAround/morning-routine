@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#121336"/>
+      <stop offset=".58" stop-color="#45266f"/>
+      <stop offset="1" stop-color="#e960a5"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffeaa7"/>
+      <stop offset=".55" stop-color="#ff93c6"/>
+      <stop offset="1" stop-color="#ef589a"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#522463"/>
+      <stop offset="1" stop-color="#141637"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffb0da" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffb0da" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="360" cy="196" r="101"/></clipPath>
+    <clipPath id="floor"><path d="M0 307h720v173H0z"/></clipPath>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h720v307H0z"/>
+  <circle cx="360" cy="200" r="182" fill="url(#glow)"/>
+  <path fill="#edddff"
+    d="M148 86h3v3h-3zM206 51h2v2h-2zM293 74h3v3h-3zM455 59h3v3h-3zM469 101h2v2h-2zM537 68h3v3h-3zM613 114h2v2h-2z"/>
+  <path fill="none" stroke="#97eaf7" opacity=".76" stroke-width="2" d="M179 113v14m-7-7h14M514 127v16m-8-8h16M400 46v12m-6-6h12"/>
+  <g clip-path="url(#disc)">
+    <path fill="url(#sun)" d="M250 88h220v134H250zM250 229h220v11H250zM250 248h220v10H250zM250 267h220v8H250zM250 285h220v12H250z"/>
+  </g>
+  <ellipse cx="360" cy="189" rx="170" ry="23" transform="rotate(-13 360 189)"
+    fill="none" stroke="#cffaff" opacity=".53" stroke-width="2"/>
+
+  <path fill="#251e50" stroke="#a67cdc" stroke-width="2"
+    d="M0 305v-33h55v-21h30v-38h58v65h33v-16h26v-49l25-20 24 20v48h41v-24h37v55h45v-14h37v-37h39v-61h15v-37h4v37h17v97h31v-33h50v-29h34v12h35v49h92v29z"/>
+  <path fill="none" stroke="#86f1ff" stroke-width="3"
+    d="M100 229h28m-28 12h28m90-22h16m-16 13h16m70 19h18m136-53h20m-20 12h20m-20 12h20m-20 12h20m90 32h31m-31 11h31"/>
+  <path fill="url(#ground)" d="M0 307h720v173H0z"/>
+  <g clip-path="url(#floor)" fill="none" stroke="#f582df" opacity=".66" stroke-width="2">
+    <path d="M0 307h720M0 321h720M0 341h720M0 370h720M0 413h720M0 468h720"/>
+    <path d="M360 281L-525 480M360 281L-230 480M360 281L65 480M360 281L212 480M360 281v199M360 281l148 199M360 281l295 199M360 281l590 199M360 281l885 199"/>
+  </g>
+  <path fill="none" stroke="#98f5ff" stroke-width="3" d="M0 307h720M0 440h145m430 0h145"/>
+</svg>

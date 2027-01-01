@@ -9,7 +9,7 @@ export const routine = [
     message: "Hop gently and land softly.",
   },
   {
-    name: "Deep squat", seconds: 45, animation: "squat",
+    name: "Deep squat hold", seconds: 45, animation: "squat",
     message: "Sink slowly. Hold where it feels comfortable.",
   },
   {

@@ -1,9 +1,12 @@
 # Morning Routine
 
-Open [Morning Routine](https://metzinaround.github.io/morning-routine/) and tap **Start**.
+Open [Morning Routine](https://metzinaround.github.io/morning-routine/), choose a **Visual style**,
+and tap **Start**. The app remembers your choice on this device. All four styles work offline
+after the app has saved its files.
 Follow the figure and the timer. A beep and a short vibration (on supported phones)
 tell you when to switch. Pause, go back, or skip any move that hurts.
 
+For **Deep squat hold**, stay at a comfortable depth for 45 seconds.
 For arm circles, go forward for 30 seconds. At the cue, go backward for
 30 seconds. Next, do bird dogs and cat-cow for 45 seconds each, then sit in seiza.
 

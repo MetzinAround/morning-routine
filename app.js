@@ -11,11 +11,36 @@ const action = byId("action");
 const motion = byId("motion");
 const start = byId("start");
 const step = byId("step");
+const themePicker = byId("theme-picker");
 const second = new URLSearchParams(location.search).get("speed") === "10" ? 100 : 1000;
 const total = routine.reduce((sum, move) => sum + (move.seconds ?? 0), 0);
 byId("steps").textContent = `${routine.length} steps`;
 byId("duration").textContent = `${Math.floor(total / 60)}m ${total % 60}s timed`;
 const segments = routine.map(() => byId("progress").appendChild(document.createElement("span")));
+
+try {
+  const savedTheme = localStorage.getItem("morning-routine.theme");
+  const choice = [...themePicker.querySelectorAll("input")].find(input => input.value === savedTheme);
+  if (choice) choice.checked = true;
+} catch (error) {
+  console.warn("Cannot read visual style preference.", error);
+}
+
+function applyTheme() {
+  const theme = themePicker.querySelector(":checked").value;
+  document.documentElement.dataset.theme = theme;
+  return theme;
+}
+
+applyTheme();
+themePicker.addEventListener("change", () => {
+  const theme = applyTheme();
+  try {
+    localStorage.setItem("morning-routine.theme", theme);
+  } catch (error) {
+    console.warn("Cannot save visual style preference.", error);
+  }
+});
 
 let index = -1;
 let currentGuide;
