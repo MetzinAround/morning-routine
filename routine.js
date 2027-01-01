@@ -51,7 +51,12 @@ export const routine = [
   {
     name: "Leg stretch", seconds: 120, animation: "stretch",
     message: "Pick any stretch. Aim for 30 seconds each.",
-    options: ["Sitting runner stretch", "Butterfly", "Figure four"],
+    options: [
+      { name: "Hamstring stretch", animation: "stretch" },
+      { name: "Sitting runner stretch", animation: "runner" },
+      { name: "Butterfly", animation: "butterfly" },
+      { name: "Figure four", animation: "figureFour" },
+    ],
   },
   {
     name: "Journal reminder", seconds: null, animation: "journal",

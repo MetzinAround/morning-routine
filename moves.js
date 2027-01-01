@@ -46,6 +46,40 @@ const stretchLeft = [
   upright, [141, 116, 114, 140], [194, 94, 226, 80],
   [142, 174, 114, 140], [169, 170, 169, 207],
 ];
+const mirror = pose => pose.map(part => part.map((value, i) => i % 2 ? value : 320 - value));
+// Seated runner stretch, seen from the side: one leg long, the other bent, reaching for the toes.
+const runnerTall = [
+  [138, 116, 138, 146, 138, 198],
+  [152, 166, 150, 190], [156, 168, 158, 192],
+  [170, 201, 216, 201], [170, 172, 156, 203],
+];
+const runnerReach = [
+  [176, 140, 162, 160, 138, 198],
+  [186, 176, 210, 194], [190, 174, 214, 192],
+  [170, 201, 216, 201], [170, 172, 156, 203],
+];
+// Butterfly, seen from the front: soles together, knees open, hands on the feet.
+const butterflyUp = [
+  [160, 114, 160, 144, 160, 194],
+  [140, 172, 154, 196], [180, 172, 166, 196],
+  [116, 184, 154, 203], [204, 184, 166, 203],
+];
+const butterflyDown = [
+  [160, 114, 160, 144, 160, 194],
+  [138, 174, 154, 198], [182, 174, 166, 198],
+  [110, 196, 154, 203], [210, 196, 166, 203],
+];
+// Seated figure four, seen from the front: one ankle over the other knee, then a gentle lean.
+const fourTall = [
+  [160, 116, 160, 146, 160, 196],
+  [138, 172, 150, 188], [184, 168, 190, 184],
+  [118, 180, 184, 166], [190, 158, 196, 203],
+];
+const fourLean = [
+  [160, 130, 160, 160, 160, 196],
+  [142, 178, 154, 190], [184, 174, 190, 186],
+  [118, 180, 184, 166], [190, 158, 196, 203],
+];
 
 // Repeated poses hold a position for part of the loop.
 const moves = {
@@ -95,6 +129,11 @@ const moves = {
     [121, 189, 81, 198], [124, 196, 91, 207],
   ]],
   stretch: [10, stand, stretchRight, stretchRight, stand, stretchLeft, stretchLeft],
+  runner: [12, runnerTall, runnerReach, runnerReach, runnerTall,
+    mirror(runnerTall), mirror(runnerReach), mirror(runnerReach), mirror(runnerTall)],
+  butterfly: [2.6, butterflyUp, butterflyDown],
+  figureFour: [12, fourTall, fourLean, fourLean, fourTall,
+    mirror(fourTall), mirror(fourLean), mirror(fourLean), mirror(fourTall)],
 };
 
 const journal = `

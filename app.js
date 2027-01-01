@@ -43,6 +43,7 @@ themePicker.addEventListener("change", () => {
 });
 
 let index = -1;
+const optionChoice = new Map();
 let deadline;
 let timer;
 let paused = false;
@@ -153,14 +154,24 @@ function showGuide(move) {
   byId("move").textContent = move.name;
   byId("message").textContent = move.message;
   const options = byId("options");
+  const chosen = move.options?.[optionChoice.get(move) ?? 0];
   options.replaceChildren(...(move.options ?? []).map(option => {
     const item = document.createElement("li");
-    item.textContent = option;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = option.name;
+    button.setAttribute("aria-pressed", String(option === chosen));
+    button.addEventListener("click", () => {
+      optionChoice.set(move, move.options.indexOf(option));
+      showGuide(move);
+      if (paused) figure.pauseAnimations();
+    });
+    item.append(button);
     return item;
   }));
   options.hidden = !move.options;
   byId("upcoming").textContent = next ? `Next up: ${next.name}.` : "Next up: All done!";
-  showMove(move.animation);
+  showMove(chosen?.animation ?? move.animation);
 }
 
 function tick() {

@@ -250,11 +250,15 @@ h1 { font-size: clamp(2rem, 10.5vw, 3.75rem); line-height: 1.1; letter-spacing: 
   font-weight: 600;
 }
 
-#options li {
+#options li button {
+  min-height: 34px;
   padding: 4px 12px;
-  border: 1px solid var(--accent);
-  border-radius: 100px;
+  font-size: inherit;
+  background: transparent;
+  border-color: var(--accent);
 }
+
+#options [aria-pressed="true"] { background: var(--accent); color: var(--night); }
 #upcoming {
   margin: clamp(12px, 3.5vh, 40px) 0 clamp(14px, 2.5vh, 28px);
   font-size: .875em;
@@ -283,7 +287,10 @@ h1 { font-size: clamp(2rem, 10.5vw, 3.75rem); line-height: 1.1; letter-spacing: 
   #move { font-size: 1.875rem; }
   .coach { font-size: 1.0625rem; }
   #upcoming { margin: 8px 0 12px; }
-  #session:has(#options:not([hidden])) .stage { min-height: 96px; }
+  #session:has(#options:not([hidden])) .stage { min-height: 90px; }
+  #session:has(#options:not([hidden])) #move { min-height: 0; }
+  #options { gap: 4px; }
+  #options li button { min-height: 32px; padding-inline: 10px; }
 }
 
 @media (min-width: 520px) {

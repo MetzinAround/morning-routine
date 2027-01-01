@@ -12,7 +12,8 @@ for 30 seconds. Next, do bird dogs and cat-cow for 45 seconds each, then kneelin
 rises for 60 seconds. Use a cushion under your knees if you need one.
 
 Take as long as you need for the 20 pushups. Tap **Done** to start the 2-minute leg stretch.
-Pick from the runner stretch, butterfly, or figure four. Aim for about 30 seconds per stretch.
+Pick from the hamstring stretch, runner stretch, butterfly, or figure four. Aim for about
+30 seconds per stretch. Tap a stretch to make the figure show it.
 The last step reminds you to write in your own journal. The app does not save entries.
 Tap **Finish** when you are done.
 
@@ -30,7 +31,7 @@ The site is public, but you do not need an account or an app store.
 Edit [routine.js](./routine.js). Each step has a name, a time in seconds,
 an animation and a short message. For example, change `seconds: 120` to
 `seconds: 180` on **Leg stretch** for a longer stretch. An optional `options`
-list shows choices under the message. Use `null` to wait
+list shows tappable choices under the message. Each choice has a name and an animation. Use `null` to wait
 for a tap instead. To change the order, move a whole step, including its
 braces and comma. Use an existing animation name. Keep **Get ready** first
 and **Journal reminder** last.
