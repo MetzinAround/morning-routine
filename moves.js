@@ -69,16 +69,16 @@ const butterflyDown = [
   [138, 174, 154, 198], [182, 174, 166, 198],
   [110, 196, 154, 203], [210, 196, 166, 203],
 ];
-// Seated figure four, seen from the front: one ankle over the other knee, then a gentle lean.
+// Seated figure four, seen from the side: one ankle on the other knee, then a lean forward.
 const fourTall = [
-  [160, 116, 160, 146, 160, 196],
-  [138, 172, 150, 188], [184, 168, 190, 184],
-  [118, 180, 184, 166], [190, 158, 196, 203],
+  [128, 118, 130, 148, 132, 198],
+  [120, 174, 108, 200], [118, 172, 104, 198],
+  [176, 162, 194, 203], [160, 184, 180, 156],
 ];
 const fourLean = [
-  [160, 130, 160, 160, 160, 196],
-  [142, 178, 154, 190], [184, 174, 190, 186],
-  [118, 180, 184, 166], [190, 158, 196, 203],
+  [158, 126, 150, 154, 132, 198],
+  [162, 176, 178, 170], [158, 180, 174, 178],
+  [176, 162, 194, 203], [160, 184, 180, 156],
 ];
 
 // Repeated poses hold a position for part of the loop.
