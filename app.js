@@ -152,6 +152,13 @@ function showGuide(move) {
   const next = routine[index + 1];
   byId("move").textContent = move.name;
   byId("message").textContent = move.message;
+  const options = byId("options");
+  options.replaceChildren(...(move.options ?? []).map(option => {
+    const item = document.createElement("li");
+    item.textContent = option;
+    return item;
+  }));
+  options.hidden = !move.options;
   byId("upcoming").textContent = next ? `Next up: ${next.name}.` : "Next up: All done!";
   showMove(move.animation);
 }

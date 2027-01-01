@@ -49,8 +49,9 @@ export const routine = [
     message: "You did the hard part. Now 20 pushups.",
   },
   {
-    name: "Leg stretch", seconds: 60, animation: "stretch",
-    message: "Strong! Now stretch your legs.",
+    name: "Leg stretch", seconds: 120, animation: "stretch",
+    message: "Strong! Pick any stretch. Aim for 30 seconds each.",
+    options: ["Sitting runner stretch", "Butterfly", "Figure four"],
   },
   {
     name: "Journal reminder", seconds: null, animation: "journal",
